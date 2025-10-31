@@ -1,0 +1,5 @@
+# .bazelignore
+bazel-*
+
+# .gitignore
+bazel-*

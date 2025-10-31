@@ -1,0 +1,29 @@
+java_binary(
+    name = "main",
+    srcs = ["src/main/java/com/main/WeatherForecast.java"],
+    main_class = "com.main.WeatherForecast",
+    deps = [
+        "@maven//:org_json_json",
+        ":utilities",
+        ":settings",
+        ":cache"
+    ],
+)
+
+java_library(
+    name = "utilities",
+    srcs = ["src/main/java/com/main/Utilities.java"],
+    deps = ["@maven//:org_json_json"],
+)
+
+java_library(
+    name = "settings",
+    srcs = ["src/main/java/com/main/Settings.java"],
+    deps = [],
+)
+
+java_library(
+    name = "cache",
+    srcs = ["src/main/java/com/main/Cache.java"],
+    deps = ["@maven//:org_json_json",":settings"],
+)
